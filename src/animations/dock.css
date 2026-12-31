@@ -1,0 +1,138 @@
+.df-dock,
+.df-dock * {
+  box-sizing: border-box;
+}
+.df-tip[hidden] {
+  display: none;
+}
+.df-dock {
+  z-index: 20;
+  background: transparent;
+  padding: 0;
+  border: none;
+  overflow: visible;
+  width: max-content;
+  height: max-content;
+  isolation: isolate;
+  line-height: 1.2;
+  font-family: system-ui, sans-serif;
+}
+.df-bar,
+.df-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.df-bar {
+  transition: translate 0.3s ease;
+}
+.df-strip {
+  scrollbar-width: none;
+  min-width: 0;
+  min-height: 0;
+  justify-content: safe center;
+}
+.df-item {
+  display: grid;
+  place-items: center;
+  flex: none;
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  outline-offset: 3px;
+  touch-action: manipulation;
+}
+.df-dock .df-item:hover {
+  background: none;
+}
+.df-item:focus-visible {
+  outline: 2px solid #8eafff;
+}
+.df-item:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.df-tile,
+.df-symbol {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  pointer-events: none;
+}
+.df-symbol {
+  width: 55%;
+  height: 55%;
+}
+.df-symbol svg,
+.df-symbol img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.df-indicator,
+.df-badge,
+.df-tip,
+.df-arrow {
+  position: absolute;
+  pointer-events: none;
+}
+.df-badge {
+  right: -5px;
+  top: -5px;
+  color: white;
+  background: #ef394f;
+  min-width: 16px;
+  padding: 2px 4px;
+  font: 600 10px/12px system-ui;
+  text-align: center;
+  border-radius: 20px;
+}
+.df-tip {
+  z-index: 5;
+  white-space: normal;
+  width: max-content;
+  max-width: min(220px, 70vw);
+  overflow-wrap: anywhere;
+  padding: 7px 10px;
+  line-height: 1.4;
+}
+.df-arrow {
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 1px solid;
+}
+.df-arrow[data-side='Top'] {
+  border-left: 0;
+  border-top: 0;
+}
+.df-arrow[data-side='Bottom'] {
+  border-bottom: 0;
+  border-right: 0;
+}
+.df-arrow[data-side='Left'] {
+  border-bottom: 0;
+  border-left: 0;
+}
+.df-arrow[data-side='Right'] {
+  border-top: 0;
+  border-right: 0;
+}
+.df-label {
+  position: relative;
+}
+.df-separator {
+  flex: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .df-dock * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
