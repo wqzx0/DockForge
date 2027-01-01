@@ -45,14 +45,6 @@ The dock emits a bubbling `dock:select` event when a user activates an item. Use
 
 The dock supports arrow-key navigation, focus tooltips and reduced motion.
 
-## Build and test
-
-```sh
-npm test
-npm run build
-npm run preview
-```
-
 ## License
 
 [MIT](LICENSE) · [Contributing](CONTRIBUTING.md)
